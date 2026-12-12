@@ -21,13 +21,14 @@ def validate(entry: str) -> None:
     assert len(entry.split()) <= MAX_WORDS, len(entry.split())
     assert entry.endswith("."), "entry must be one complete sentence"
     assert " you" in entry.lower(), "entry must use second person"
+    assert entry.count(".") == 1, "exactly one sentence-ending period"
 
 
 def main() -> None:
     validate(ENTRY)
     output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+    output_path.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
